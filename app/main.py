@@ -15,7 +15,7 @@ engine = create_engine(settings.get_db_url)
 
 # producer
 producer = KafkaProducer(
-    bootstrap_servers=["localhost:9092"],
+    bootstrap_servers=[settings.get_kafka_url],
     value_serializer=lambda v: json.dumps(v).encode("utf-8")
 )
 
